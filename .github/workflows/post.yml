@@ -39,7 +39,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           # GANTI: username/nama-repo-private
-          repository: USERNAME/chart-post-private
+          repository: liapjm/auto-priv
           path: dapur
           token: ${{ secrets.PAT_POST }}
           persist-credentials: false
