@@ -7,7 +7,7 @@ on:
       mode:
         description: "Mode"
         type: choice
-        default: auto
+        default: test
         options:
           - auto
           - preview
