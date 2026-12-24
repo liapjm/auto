@@ -1,0 +1,134 @@
+name: Chart Auto Post
+
+# Dipicu dari cron-job.org
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Mode"
+        type: choice
+        default: auto
+        options:
+          - auto
+          - preview
+          - test
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chart-auto-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
+    env:
+      POST_MODE: ${{ inputs.mode || 'auto' }}
+      STATE_FILE: ${{ github.workspace }}/data/state.json
+      THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+      FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+
+    steps:
+      - name: Checkout Etalase
+        uses: actions/checkout@v4
+
+      - name: Checkout Dapur
+        uses: actions/checkout@v4
+        with:
+          # GANTI: username/nama-repo-private
+          repository: USERNAME/chart-post-private
+          path: dapur
+          token: ${{ secrets.PAT_POST }}
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cek Perubahan
+        id: cek
+        working-directory: dapur
+        run: node post.js check
+
+      # Browser cuma dipasang kalau memang ada yang mau dipost
+      - name: Install Playwright dan Chromium
+        if: ${{ steps.cek.outputs.post == 'true' }}
+        working-directory: dapur
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+
+      - name: Post
+        if: ${{ steps.cek.outputs.post == 'true' }}
+        working-directory: dapur
+        run: node post.js
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Simpan Gambar
+        if: ${{ !cancelled() && steps.cek.outputs.post == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: gambar
+          path: dapur/gambar/
+          retention-days: 3
+          if-no-files-found: ignore
+
+      # Token Threads mati setelah 60 hari, jadi diperpanjang tiap 7 hari.
+      # Kalau gagal, posting tetap aman dan dicoba lagi di run berikutnya
+      - name: Perpanjang Token Threads
+        if: ${{ !cancelled() && env.POST_MODE == 'auto' && env.THREADS_ACCESS_TOKEN != '' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.PAT_POST }}
+        run: |
+          set -euo pipefail
+          FILE=data/token.json
+          TODAY=$(date -u +%F)
+
+          if [ ! -f "$FILE" ]; then
+            echo "{\"threads\":\"$TODAY\"}" > "$FILE"
+            echo "Tanggal token dicatat, diperpanjang 7 hari lagi"
+            exit 0
+          fi
+
+          LAST=$(jq -r '.threads' "$FILE")
+          AGE=$(( ($(date -u -d "$TODAY" +%s) - $(date -u -d "$LAST" +%s)) / 86400 ))
+          if [ "$AGE" -lt 7 ]; then
+            echo "Belum waktunya ($AGE hari)"
+            exit 0
+          fi
+
+          RES=$(curl -sS --max-time 30 -G "https://graph.threads.com/refresh_access_token" \
+            --data-urlencode "grant_type=th_refresh_token" \
+            --data-urlencode "access_token=$THREADS_ACCESS_TOKEN")
+          NEW=$(jq -r '.access_token // empty' <<< "$RES")
+
+          if [ -z "$NEW" ]; then
+            echo "::warning::Token Threads gagal diperpanjang: $(jq -r '.error.message // "jawaban tidak dikenal"' <<< "$RES")"
+            exit 1
+          fi
+
+          echo "::add-mask::$NEW"
+          printf '%s' "$NEW" | gh secret set THREADS_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY"
+          echo "{\"threads\":\"$TODAY\"}" > "$FILE"
+          echo "Token Threads diperpanjang"
+
+      # Tetap jalan walau ada yang gagal, supaya tidak ada post dobel
+      - name: Commit dan Push JSON ke Etalase
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --staged --quiet; then
+            echo "Tidak ada perubahan"
+          else
+            git commit -m "Auto update state"
+            git pull --rebase
+            git push
+          fi
