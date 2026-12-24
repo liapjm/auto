@@ -31,6 +31,125 @@
     },
     "shazam": {
       "content": "Christmas Love|Singapore|76\nWho|Japan|74"
+    },
+    "itunes-no1": {
+      "content": [
+        "Christmas Love|Argentina",
+        "Christmas Love|Gambia",
+        "Christmas Love|Niger",
+        "Christmas Love|Swaziland",
+        "Christmas Love|Uganda",
+        "Christmas Love|Vietnam"
+      ]
+    },
+    "milestones": {
+      "content": {
+        "Who": 2600000000,
+        "Like Crazy": 1500000000,
+        "Set Me Free Pt.2": 500000000,
+        "Be Mine": 400000000,
+        "Like Crazy (English Version)": 400000000,
+        "Closer Than This": 300000000,
+        "With you": 300000000,
+        "Smeraldo Garden Marching Band (feat. Loco)": 250000000,
+        "VIBE (feat. Jimin of BTS)": 250000000,
+        "Angel Pt. 1 (feat. Jimin of BTS, JVKE & Muni Long)": 250000000,
+        "Face-off": 150000000,
+        "Alone": 150000000,
+        "Promise": 150000000,
+        "Slow Dance (feat. Sofia Carson)": 150000000,
+        "Rebirth (Intro)": 150000000,
+        "Angel Pt. 2": 100000000,
+        "Interlude : Showtime": 100000000,
+        "Interlude : Dive": 100000000,
+        "Who - Rock Remix": 80000000,
+        "Who - Acoustic Remix": 70000000,
+        "Who - Shibuyakei Remix": 60000000,
+        "Who - Instrumental": 60000000,
+        "Who - Funky Remix": 60000000,
+        "Who - Beautiful Mind Remix": 60000000,
+        "Angel Pt. 1 (feat. Jimin of BTS, JVKE & Muni Long) - Trailer Version": 50000000,
+        "Christmas Love": 50000000,
+        "Like Crazy (Deep House Remix)": 30000000,
+        "Like Crazy (UK Garage Remix)": 30000000,
+        "Like Crazy (Instrumental)": 20000000,
+        "With you - Instrumental": 20000000
+      },
+      "postedAt": "2026-12-24T10:16:54.929Z"
+    }
+  },
+  "facebook": {
+    "itunes-no1": {
+      "content": [
+        "Christmas Love|Argentina",
+        "Christmas Love|Gambia",
+        "Christmas Love|Niger",
+        "Christmas Love|Swaziland",
+        "Christmas Love|Uganda",
+        "Christmas Love|Vietnam"
+      ]
+    },
+    "spotify-daily": {
+      "content": "2026-12-22"
+    },
+    "spotify-weekly": {
+      "content": "2026-12-17"
+    },
+    "spotify-counter": {
+      "content": "2026-12-22"
+    },
+    "spotify-history": {
+      "content": "2026-12-22"
+    },
+    "apple-daily": {
+      "content": "2026-12-23"
+    },
+    "apple-realtime": {
+      "content": "MUSE|Bhutan|14\nMUSE|Macau|122"
+    },
+    "youtube": {
+      "content": ""
+    },
+    "deezer": {
+      "content": "Be Mine|Argentina|91\nChristmas Love|Argentina|21\nCloser Than This|Argentina|6\nPromise|Argentina|38\nWho|Argentina|1"
+    },
+    "shazam": {
+      "content": "Christmas Love|Singapore|76\nWho|Japan|74"
+    },
+    "milestones": {
+      "content": {
+        "Who": 2600000000,
+        "Like Crazy": 1500000000,
+        "Set Me Free Pt.2": 500000000,
+        "Be Mine": 400000000,
+        "Like Crazy (English Version)": 400000000,
+        "Closer Than This": 300000000,
+        "With you": 300000000,
+        "Smeraldo Garden Marching Band (feat. Loco)": 250000000,
+        "VIBE (feat. Jimin of BTS)": 250000000,
+        "Angel Pt. 1 (feat. Jimin of BTS, JVKE & Muni Long)": 250000000,
+        "Face-off": 150000000,
+        "Alone": 150000000,
+        "Promise": 150000000,
+        "Slow Dance (feat. Sofia Carson)": 150000000,
+        "Rebirth (Intro)": 150000000,
+        "Angel Pt. 2": 100000000,
+        "Interlude : Showtime": 100000000,
+        "Interlude : Dive": 100000000,
+        "Who - Rock Remix": 80000000,
+        "Who - Acoustic Remix": 70000000,
+        "Who - Shibuyakei Remix": 60000000,
+        "Who - Instrumental": 60000000,
+        "Who - Funky Remix": 60000000,
+        "Who - Beautiful Mind Remix": 60000000,
+        "Angel Pt. 1 (feat. Jimin of BTS, JVKE & Muni Long) - Trailer Version": 50000000,
+        "Christmas Love": 50000000,
+        "Like Crazy (Deep House Remix)": 30000000,
+        "Like Crazy (UK Garage Remix)": 30000000,
+        "Like Crazy (Instrumental)": 20000000,
+        "With you - Instrumental": 20000000
+      },
+      "postedAt": "2026-12-24T10:17:02.326Z"
     }
   }
 }
