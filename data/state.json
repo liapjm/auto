@@ -1,1 +1,34 @@
-{}
+{
+  "threads": {
+    "itunes": {
+      "content": "Angel Pt. 1 (feat. Kodak Black, NLE Choppa, JVKE & Muni Long)|Guinea-Bissau|19\nAngel Pt. 1 (feat. Kodak Black, NLE Choppa, JVKE & Muni Long)|Micronesia|51\nAngel Pt. 2 (feat. JVKE, Charlie Puth & Muni Long)|Guinea-Bissau|18\nChristmas Love|Antigua & Barbuda|4\nChristmas Love|Argentina|1\nChristmas Love|Gambia|1\nChristmas Love|Jordan|17\nChristmas Love|Malaysia|5\nChristmas Love|Namibia|31\nChristmas Love|Niger|1\nChristmas Love|Saudi Arabia|43\nChristmas Love|Swaziland|1\nChristmas Love|Uganda|1\nChristmas Love|Vietnam|1\nCloser Than This|Argentina|12\nCloser Than This|Gambia|46\nCloser Than This|Guinea-Bissau|17\nCloser Than This|Micronesia|47\nFACE - EP|Bahrain|95\nFACE - EP|Greece|20\nFACE - EP|Laos|86\nFACE - EP|Micronesia|55\nFACE - EP|Philippines|48\nFACE - EP|Vietnam|19\nLike Crazy (English Version)|Cape Verde|23\nLike Crazy (English Version)|Micronesia|52\nLike Crazy|Cape Verde|14\nLike Crazy|Guinea-Bissau|20\nLike Crazy|Micronesia|53\nLike Crazy|Niger|27\nMUSE (WONDER ver.)|Vietnam|17\nMUSE|Greece|2\nMUSE|Kyrgyzstan|63\nMUSE|Laos|84\nMUSE|Malaysia|102\nMUSE|Micronesia|46\nMUSE|Nepal|65\nMUSE|Philippines|9\nSmeraldo Garden Marching Band|Cape Verde|57\nSmeraldo Garden Marching Band|Gambia|43\nSmeraldo Garden Marching Band|Guinea-Bissau|14\nSmeraldo Garden Marching Band|Laos|51\nWho|Brazil|37\nWho|Gambia|44\nWho|Guinea-Bissau|15\nWho|Singapore|87\nWith You|Sri Lanka|61"
+    },
+    "spotify-daily": {
+      "content": "2026-12-22"
+    },
+    "spotify-weekly": {
+      "content": "2026-12-17"
+    },
+    "spotify-counter": {
+      "content": "2026-12-22"
+    },
+    "spotify-history": {
+      "content": "2026-12-22"
+    },
+    "apple-daily": {
+      "content": "2026-12-23"
+    },
+    "apple-realtime": {
+      "content": "MUSE|Bhutan|11\nMUSE|Macau|126"
+    },
+    "youtube": {
+      "content": ""
+    },
+    "deezer": {
+      "content": "Be Mine|Argentina|91\nChristmas Love|Argentina|21\nCloser Than This|Argentina|6\nPromise|Argentina|38\nWho|Argentina|1"
+    },
+    "shazam": {
+      "content": "Christmas Love|Singapore|76\nWho|Japan|74"
+    }
+  }
+}
